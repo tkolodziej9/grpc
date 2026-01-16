@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.proto.hobby;
+
+option java_multiple_files = true;
+option java_outer_classname = "HobbyProto";
+
+/**
+Hobby Request.
+ */
+message CreateHobbyRequest {
+  string name = 1;
+  string description = 2;
+}
+
+message HobbyResponse {
+  string name = 1;
+  string description = 2;
+}

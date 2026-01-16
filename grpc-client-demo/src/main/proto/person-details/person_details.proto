@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package com.proto.persondetails;
+
+import "hobby.proto";
+
+option java_multiple_files = true;
+option java_outer_classname = "PersonDetailsProto";
+
+enum Sex {
+  MALE = 0;
+  FEMALE = 1;
+}
+
+/**
+Get Person Details Request.
+ */
+message GetPersonDetailsRequest {
+  string id = 1;
+}
+
+/**
+Create Person Details Request.
+ */
+message CreatePersonDetailsRequest {
+  string firstName = 1;
+  string lastName = 2;
+  int32 age = 3;
+  Sex sex = 4;
+  repeated hobby.CreateHobbyRequest hobbies = 5;
+}
+
+/**
+Person Details Response.
+ */
+message PersonDetailsResponse {
+  string id = 1;
+  string firstName = 2;
+  string lastName = 3;
+  int32 age = 4;
+  Sex sex = 5;
+  repeated hobby.HobbyResponse hobbies = 6;
+}
+
+service PersonDetailsService {
+  rpc GetPersonDetails(GetPersonDetailsRequest) returns (PersonDetailsResponse) {};
+  rpc CreatePersonDetails(CreatePersonDetailsRequest) returns (PersonDetailsResponse) {};
+}
